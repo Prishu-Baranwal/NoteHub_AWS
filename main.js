@@ -107,37 +107,37 @@ function renderNotes() {
         filtered.forEach((note, index) => {
             const card = document.createElement('div');
             // Adding a staggered animation effect
-            card.className = \`note-card relative bg-white rounded-2xl p-6 border border-gray-100 flex flex-col h-full animate-fade-in\`;
-            card.style.animationDelay = \`\${index * 50}ms\`;
+            card.className = `note-card relative bg-white rounded-2xl p-6 border border-gray-100 flex flex-col h-full animate-fade-in`;
+            card.style.animationDelay = `${index * 50}ms`;
             card.style.animationFillMode = 'both';
             
             // Deduce file type from URL
             const ext = note.file_url ? note.file_url.split('.').pop().toLowerCase() : 'pdf';
             const fileType = ['pdf', 'doc', 'docx', 'txt'].includes(ext) ? ext : 'pdf';
 
-            card.innerHTML = \`
+            card.innerHTML = `
                 <div class="flex justify-between items-start mb-4 group">
                     <div class="p-3 bg-gray-50 rounded-xl">
-                        \${getFileIcon(fileType)}
+                        ${getFileIcon(fileType)}
                     </div>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-100">
-                        \${note.subject}
+                        ${note.subject}
                     </span>
                 </div>
-                <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2 leading-tight">\${note.title}</h3>
+                <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2 leading-tight">${note.title}</h3>
                 <div class="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between text-xs text-gray-500">
                     <div class="flex items-center gap-1.5">
                         <i class="ph ph-calendar-blank"></i>
-                        <span>\${formatDate(note.upload_date || new Date())}</span>
+                        <span>${formatDate(note.upload_date || new Date())}</span>
                     </div>
                 </div>
                 <div class="absolute inset-0 z-10 flex items-center justify-center bg-white/90 backdrop-blur-sm opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-2xl rounded-inherit">
-                    <a href="\${note.file_url}" target="_blank" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-full font-medium shadow-lg shadow-primary-500/30 transform transition-transform hover:scale-105 flex items-center gap-2">
+                    <a href="${note.file_url}" target="_blank" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2.5 rounded-full font-medium shadow-lg shadow-primary-500/30 transform transition-transform hover:scale-105 flex items-center gap-2">
                         <i class="ph ph-download-simple text-lg"></i>
                         Download
                     </a>
                 </div>
-            \`;
+            `;
             notesGrid.appendChild(card);
         });
     }
